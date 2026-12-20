@@ -1,0 +1,661 @@
+{
+  "root": "Col",
+  "components": {
+    "Col": {
+      "signature": "Col(children: Node[], gap?: number, align?: \"start\" | \"center\" | \"end\")",
+      "description": "Vertical stack of blocks. The page root."
+    },
+    "Row": {
+      "signature": "Row(children: Node[], gap?: number, justify?: \"start\" | \"between\" | \"end\" | \"center\", align?: \"start\" | \"center\" | \"end\", wrap?: boolean)",
+      "description": "Horizontal row. Use justify to push ends apart."
+    },
+    "Card": {
+      "signature": "Card(children: Node[], gap?: number, tone?: \"default\" | \"flat\" | \"payer\" | \"quiet\")",
+      "description": "A rounded surface that groups one block of content."
+    },
+    "Divider": {
+      "signature": "Divider()",
+      "description": "A thin line between blocks."
+    },
+    "Title": {
+      "signature": "Title(text: string, size?: \"xl\" | \"lg\" | \"md\")",
+      "description": "A heading. xl for the page title, lg for a section, md for a card heading."
+    },
+    "Text": {
+      "signature": "Text(text: string, tone?: \"default\" | \"muted\" | \"strong\", size?: \"sm\" | \"md\")",
+      "description": "Body text. tone muted for secondary lines."
+    },
+    "Caption": {
+      "signature": "Caption(text: string)",
+      "description": "Tiny uppercase label above a value."
+    },
+    "Badge": {
+      "signature": "Badge(text: string, tone?: \"default\" | \"green\" | \"amber\" | \"blue\")",
+      "description": "A small pill for a quick fact."
+    },
+    "Money": {
+      "signature": "Money(amount: number, size?: \"sm\" | \"md\" | \"lg\", tone?: \"default\" | \"muted\" | \"green\")",
+      "description": "A rupee amount. lg for a headline number."
+    },
+    "Stat": {
+      "signature": "Stat(label: string, value: string, hint?: string)",
+      "description": "A labelled number for a summary strip."
+    },
+    "Chip": {
+      "signature": "Chip(label: string, active: boolean, action?: ActionExpression)",
+      "description": "A tappable person pill. active means this person shares the item. Wire the tap with @Set and @Toggle on a $variable."
+    },
+    "Button": {
+      "signature": "Button(label: string, action?: ActionExpression, variant?: \"primary\" | \"ghost\")",
+      "description": "A button that runs an action such as @Set."
+    },
+    "ItemRow": {
+      "signature": "ItemRow(name: string, price: number, chips: Node[])",
+      "description": "One bill line: the item, its price, and the person chips for who shared it."
+    },
+    "Totals": {
+      "signature": "Totals(people: string[], items: {name: string, price: number}[], skip: string[], payer?: string)",
+      "description": "The per-person split. Pass the same items and the same $skip the chips write to; it computes every amount itself."
+    }
+  },
+  "componentGroups": [
+    {
+      "name": "Layout",
+      "components": [
+        "Col",
+        "Row",
+        "Card",
+        "Divider"
+      ]
+    },
+    {
+      "name": "Text",
+      "components": [
+        "Title",
+        "Text",
+        "Caption",
+        "Badge",
+        "Money",
+        "Stat"
+      ]
+    },
+    {
+      "name": "Interaction",
+      "components": [
+        "Chip",
+        "Button"
+      ]
+    },
+    {
+      "name": "Bill",
+      "components": [
+        "ItemRow",
+        "Totals"
+      ]
+    }
+  ],
+  "functions": {
+    "Includes": {
+      "signature": "Includes(list: string[], value: string) → boolean",
+      "description": "True when the list holds that value."
+    },
+    "Shares": {
+      "signature": "Shares(list: string[], value: string) → boolean",
+      "description": "True when the person shares the item, meaning their key is not in the skip list."
+    },
+    "Toggle": {
+      "signature": "Toggle(list: string[], value: string) → string[]",
+      "description": "The list with that value added, or removed when it is already there."
+    }
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Col": {
+        "$ref": "#/$defs/Col"
+      },
+      "Row": {
+        "$ref": "#/$defs/Row"
+      },
+      "Card": {
+        "$ref": "#/$defs/Card"
+      },
+      "Divider": {
+        "$ref": "#/$defs/Divider"
+      },
+      "Title": {
+        "$ref": "#/$defs/Title"
+      },
+      "Text": {
+        "$ref": "#/$defs/Text"
+      },
+      "Caption": {
+        "$ref": "#/$defs/Caption"
+      },
+      "Badge": {
+        "$ref": "#/$defs/Badge"
+      },
+      "Money": {
+        "$ref": "#/$defs/Money"
+      },
+      "Stat": {
+        "$ref": "#/$defs/Stat"
+      },
+      "Chip": {
+        "$ref": "#/$defs/Chip"
+      },
+      "Button": {
+        "$ref": "#/$defs/Button"
+      },
+      "ItemRow": {
+        "$ref": "#/$defs/ItemRow"
+      },
+      "Totals": {
+        "$ref": "#/$defs/Totals"
+      }
+    },
+    "required": [
+      "Col",
+      "Row",
+      "Card",
+      "Divider",
+      "Title",
+      "Text",
+      "Caption",
+      "Badge",
+      "Money",
+      "Stat",
+      "Chip",
+      "Button",
+      "ItemRow",
+      "Totals"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "Col": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Node"
+            }
+          },
+          "gap": {
+            "type": "number"
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "start",
+              "center",
+              "end"
+            ]
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "Vertical stack of blocks. The page root."
+      },
+      "Node": {},
+      "Row": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Node"
+            }
+          },
+          "gap": {
+            "type": "number"
+          },
+          "justify": {
+            "type": "string",
+            "enum": [
+              "start",
+              "between",
+              "end",
+              "center"
+            ]
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "start",
+              "center",
+              "end"
+            ]
+          },
+          "wrap": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "Horizontal row. Use justify to push ends apart."
+      },
+      "Card": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Node"
+            }
+          },
+          "gap": {
+            "type": "number"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "default",
+              "flat",
+              "payer",
+              "quiet"
+            ]
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "A rounded surface that groups one block of content."
+      },
+      "Divider": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "description": "A thin line between blocks."
+      },
+      "Title": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "xl",
+              "lg",
+              "md"
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "A heading. xl for the page title, lg for a section, md for a card heading."
+      },
+      "Text": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "default",
+              "muted",
+              "strong"
+            ]
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md"
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "Body text. tone muted for secondary lines."
+      },
+      "Caption": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "Tiny uppercase label above a value."
+      },
+      "Badge": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "default",
+              "green",
+              "amber",
+              "blue"
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "A small pill for a quick fact."
+      },
+      "Money": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "default",
+              "muted",
+              "green"
+            ]
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "additionalProperties": false,
+        "description": "A rupee amount. lg for a headline number."
+      },
+      "Stat": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false,
+        "description": "A labelled number for a summary strip."
+      },
+      "Chip": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "action": {
+            "$ref": "#/$defs/ActionExpression"
+          }
+        },
+        "required": [
+          "label",
+          "active"
+        ],
+        "additionalProperties": false,
+        "description": "A tappable person pill. active means this person shares the item. Wire the tap with @Set and @Toggle on a $variable."
+      },
+      "ActionExpression": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "open_url"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "continue_conversation"
+              },
+              "context": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Button": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "action": {
+            "$ref": "#/$defs/ActionExpression"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "ghost"
+            ]
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false,
+        "description": "A button that runs an action such as @Set."
+      },
+      "ItemRow": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "chips": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Node"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "price",
+          "chips"
+        ],
+        "additionalProperties": false,
+        "description": "One bill line: the item, its price, and the person chips for who shared it."
+      },
+      "Totals": {
+        "type": "object",
+        "properties": {
+          "people": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "skip": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "payer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "people",
+          "items",
+          "skip"
+        ],
+        "additionalProperties": false,
+        "description": "The per-person split. Pass the same items and the same $skip the chips write to; it computes every amount itself."
+      }
+    },
+    "functions": {
+      "Includes": {
+        "description": "True when the list holds that value.",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "list",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "boolean"
+        }
+      },
+      "Shares": {
+        "description": "True when the person shares the item, meaning their key is not in the skip list.",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "list",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "boolean"
+        }
+      },
+      "Toggle": {
+        "description": "The list with that value added, or removed when it is already there.",
+        "params": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "list",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "returns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
